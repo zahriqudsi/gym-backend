@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+
+    public function register(Request $request)
+    {
+
+        $request->validate([
+            'name'=>'required',
+            'email'=>'required|email|unique:users',
+            'password'=>'required|confirmed|min:6'
+        ]);
+
+        $user = User::create([
+            'name'=>$request->name,
+            'email'=>$request->email,
+            'password'=>Hash::make($request->password),
+            'role'=>'member'
+        ]);
+
+        $token = $user->createToken('gym_api')->plainTextToken;
+
+        return response()->json([
+            'status'=>'success',
+            'data'=>[
+                'token'=>$token,
+                'user'=>$user
+            ]
+        ]);
+    }
+
+
+    public function login(Request $request)
+    {
+
+        if(!Auth::attempt($request->only('email','password')))
+        {
+            return response()->json([
+                'status'=>'error',
+                'message'=>'Invalid credentials'
+            ],401);
+        }
+
+        $user = Auth::user();
+
+        $token = $user->createToken('gym_api')->plainTextToken;
+
+        return response()->json([
+            'status'=>'success',
+            'data'=>[
+                'token'=>$token,
+                'user'=>$user
+            ]
+        ]);
+    }
+
+
+    public function logout(Request $request)
+    {
+
+        $request->user()->tokens()->delete();
+
+        return response()->json([
+            'status'=>'success',
+            'message'=>'Logged out'
+        ]);
+
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Forgot Password
+    |--------------------------------------------------------------------------
+    */
+
+    public function forgotPassword(Request $request)
+    {
+
+        $request->validate([
+            'email'=>'required|email'
+        ]);
+
+        $status = Password::sendResetLink(
+            $request->only('email')
+        );
+
+        return response()->json([
+            'status'=>$status
+        ]);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reset Password
+    |--------------------------------------------------------------------------
+    */
+
+    public function resetPassword(Request $request)
+    {
+
+        $request->validate([
+            'email'=>'required|email',
+            'password'=>'required|confirmed|min:6',
+            'token'=>'required'
+        ]);
+
+        $status = Password::reset(
+            $request->only('email','password','password_confirmation','token'),
+            function ($user,$password){
+                $user->password = Hash::make($password);
+                $user->save();
+            }
+        );
+
+        return response()->json([
+            'status'=>$status
+        ]);
+    }
+
+}
