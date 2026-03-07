@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 
 class AuthController extends Controller
 {
@@ -15,25 +16,27 @@ class AuthController extends Controller
     {
 
         $request->validate([
-            'name'=>'required',
-            'email'=>'required|email|unique:users',
-            'password'=>'required|confirmed|min:6'
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|confirmed|min:6',
+            'phone' => 'nullable|string|max:20'
         ]);
 
         $user = User::create([
-            'name'=>$request->name,
-            'email'=>$request->email,
-            'password'=>Hash::make($request->password),
-            'role'=>'member'
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'phone' => $request->phone,
+            'role' => 'member'
         ]);
 
         $token = $user->createToken('gym_api')->plainTextToken;
 
         return response()->json([
-            'status'=>'success',
-            'data'=>[
-                'token'=>$token,
-                'user'=>$user
+            'status' => 'success',
+            'data' => [
+                'token' => $token,
+                'user' => $user
             ]
         ]);
     }
@@ -42,12 +45,11 @@ class AuthController extends Controller
     public function login(Request $request)
     {
 
-        if(!Auth::attempt($request->only('email','password')))
-        {
+        if (!Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
-                'status'=>'error',
-                'message'=>'Invalid credentials'
-            ],401);
+                'status' => 'error',
+                'message' => 'Invalid credentials'
+            ], 401);
         }
 
         $user = Auth::user();
@@ -55,10 +57,10 @@ class AuthController extends Controller
         $token = $user->createToken('gym_api')->plainTextToken;
 
         return response()->json([
-            'status'=>'success',
-            'data'=>[
-                'token'=>$token,
-                'user'=>$user
+            'status' => 'success',
+            'data' => [
+                'token' => $token,
+                'user' => $user
             ]
         ]);
     }
@@ -70,8 +72,8 @@ class AuthController extends Controller
         $request->user()->tokens()->delete();
 
         return response()->json([
-            'status'=>'success',
-            'message'=>'Logged out'
+            'status' => 'success',
+            'message' => 'Logged out'
         ]);
 
     }
@@ -86,7 +88,7 @@ class AuthController extends Controller
     {
 
         $request->validate([
-            'email'=>'required|email'
+            'email' => 'required|email'
         ]);
 
         $status = Password::sendResetLink(
@@ -94,7 +96,7 @@ class AuthController extends Controller
         );
 
         return response()->json([
-            'status'=>$status
+            'status' => $status
         ]);
     }
 
@@ -109,21 +111,21 @@ class AuthController extends Controller
     {
 
         $request->validate([
-            'email'=>'required|email',
-            'password'=>'required|confirmed|min:6',
-            'token'=>'required'
+            'email' => 'required|email',
+            'password' => 'required|confirmed|min:6',
+            'token' => 'required'
         ]);
 
         $status = Password::reset(
-            $request->only('email','password','password_confirmation','token'),
-            function ($user,$password){
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, $password) {
                 $user->password = Hash::make($password);
                 $user->save();
             }
         );
 
         return response()->json([
-            'status'=>$status
+            'status' => $status
         ]);
     }
 

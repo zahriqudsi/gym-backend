@@ -13,6 +13,8 @@ class Booking extends Model
         'member_id',
         'schedule_id',
         'status',
+        'booked_at',
+        'cancelled_at',
         'qr_code'
     ];
 

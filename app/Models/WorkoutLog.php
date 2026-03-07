@@ -14,7 +14,10 @@ class WorkoutLog extends Model
         'exercise_id',
         'program_id',
         'sets_completed',
-        'reps_completed'
+        'reps_completed',
+        'weight_used_kg',
+        'logged_at',
+        'notes'
     ];
 
     public function trainee()

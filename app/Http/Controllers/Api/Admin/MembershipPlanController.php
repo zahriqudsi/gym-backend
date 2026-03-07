@@ -20,9 +20,9 @@ class MembershipPlanController extends Controller
         $plan = MembershipPlan::create($request->all());
 
         return response()->json([
-            'status'=>'success',
-            'data'=>$plan
-        ]);
+            'status' => 'success',
+            'data' => $plan
+        ], 201);
     }
 
     public function show($id)
@@ -30,7 +30,7 @@ class MembershipPlanController extends Controller
         return MembershipPlan::findOrFail($id);
     }
 
-    public function update(Request $request,$id)
+    public function update(Request $request, $id)
     {
 
         $plan = MembershipPlan::findOrFail($id);
@@ -44,7 +44,7 @@ class MembershipPlanController extends Controller
     {
         MembershipPlan::destroy($id);
 
-        return response()->json(['message'=>'Deleted']);
+        return response()->json(['message' => 'Deleted']);
     }
 
 }

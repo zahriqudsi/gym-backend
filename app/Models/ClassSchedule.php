@@ -13,7 +13,10 @@ class ClassSchedule extends Model
         'gym_class_id',
         'trainer_id',
         'scheduled_at',
-        'capacity'
+        'capacity',
+        'booked_count',
+        'room',
+        'status'
     ];
 
     public function gymClass()
@@ -28,6 +31,6 @@ class ClassSchedule extends Model
 
     public function bookings()
     {
-        return $this->hasMany(Booking::class,'schedule_id');
+        return $this->hasMany(Booking::class, 'schedule_id');
     }
 }

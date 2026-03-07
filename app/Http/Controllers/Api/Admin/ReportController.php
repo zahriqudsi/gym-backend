@@ -12,19 +12,48 @@ class ReportController extends Controller
 
     public function revenue(Request $request)
     {
+        $request->validate([
+            'from' => 'nullable|date',
+            'to' => 'nullable|date'
+        ]);
 
-        $from = $request->from;
-        $to = $request->to;
+        $from = $request->from ?? now()->startOfMonth();
+        $to = $request->to ?? now();
 
-        return Payment::whereBetween('created_at',[$from,$to])->sum('amount');
+        $revenue = Payment::where('status', 'succeeded')
+            ->whereBetween('created_at', [$from, $to])
+            ->sum('amount');
 
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'total_revenue' => $revenue,
+                'from' => $from,
+                'to' => $to
+            ]
+        ]);
     }
 
     public function attendance(Request $request)
     {
+        $request->validate([
+            'from' => 'nullable|date',
+            'to' => 'nullable|date'
+        ]);
 
-        return Attendance::count();
+        $from = $request->from ?? now()->startOfMonth();
+        $to = $request->to ?? now();
 
+        $count = Attendance::whereBetween('check_in_at', [$from, $to])->count();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'total_attendance' => $count,
+                'from' => $from,
+                'to' => $to
+            ]
+        ]);
     }
 
 }

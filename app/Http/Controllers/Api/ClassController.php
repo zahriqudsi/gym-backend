@@ -10,9 +10,12 @@ class ClassController extends Controller
 
     public function index()
     {
+        $classes = GymClass::where('is_active', true)->get();
 
-        return GymClass::where('is_active',true)->get();
-
+        return response()->json([
+            'status' => 'success',
+            'data' => $classes
+        ]);
     }
 
 }

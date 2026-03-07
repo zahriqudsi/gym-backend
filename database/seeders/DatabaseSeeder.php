@@ -15,11 +15,42 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admin
+        User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password123'),
+            'role' => 'admin'
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Membership Plans
+        $basic = \App\Models\MembershipPlan::create([
+            'name' => 'Basic Plan',
+            'duration_days' => 30,
+            'price' => 50.00,
+            'is_active' => true
+        ]);
+
+        $premium = \App\Models\MembershipPlan::create([
+            'name' => 'Premium Plan',
+            'duration_days' => 90,
+            'price' => 120.00,
+            'is_active' => true
+        ]);
+
+        // Trainers
+        $trainerUser = User::create([
+            'name' => 'John Trainer',
+            'email' => 'trainer@example.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password123'),
+            'role' => 'trainer'
+        ]);
+
+        \App\Models\Trainer::create([
+            'user_id' => $trainerUser->id,
+            'specialization' => 'Bodybuilding',
+            'bio' => 'Experienced bodybuilding coach.',
+            'hire_date' => now()
         ]);
     }
 }

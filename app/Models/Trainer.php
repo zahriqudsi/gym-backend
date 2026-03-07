@@ -13,6 +13,7 @@ class Trainer extends Model
         'user_id',
         'specialization',
         'bio',
+        'certifications',
         'hire_date'
     ];
 

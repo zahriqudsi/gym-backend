@@ -60,10 +60,10 @@ Route::prefix('v1')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::post('/auth/login', [AuthController::class,'login']);
-    Route::post('/auth/register', [AuthController::class,'register']);
-    Route::post('/auth/forgot-password',[AuthController::class,'forgotPassword']);
-    Route::post('/auth/reset-password',[AuthController::class,'resetPassword']);
+    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/register', [AuthController::class, 'register']);
+    Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword']);
+    Route::post('/auth/reset-password', [AuthController::class, 'resetPassword']);
 
     /*
     |--------------------------------------------------------------------------
@@ -71,9 +71,9 @@ Route::prefix('v1')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::middleware('auth:sanctum')->group(function(){
+    Route::middleware('auth:sanctum')->group(function () {
 
-        Route::post('/auth/logout',[AuthController::class,'logout']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
 
         /*
         |--------------------------------------------------------------------------
@@ -81,9 +81,9 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::get('/profile',[ProfileController::class,'show']);
-        Route::put('/profile',[ProfileController::class,'update']);
-        Route::post('/profile/avatar',[ProfileController::class,'avatar']);
+        Route::get('/profile', [ProfileController::class, 'show']);
+        Route::put('/profile', [ProfileController::class, 'update']);
+        Route::post('/profile/avatar', [ProfileController::class, 'avatar']);
 
         /*
         |--------------------------------------------------------------------------
@@ -91,47 +91,47 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::prefix('admin')->group(function(){
+        Route::prefix('admin')->middleware('role:admin')->group(function () {
 
             // Members
-            Route::get('members',[MemberController::class,'index']);
-            Route::post('members',[MemberController::class,'store']);
-            Route::get('members/{id}',[MemberController::class,'show']);
-            Route::put('members/{id}',[MemberController::class,'update']);
-            Route::delete('members/{id}',[MemberController::class,'destroy']);
+            Route::get('members', [MemberController::class, 'index']);
+            Route::post('members', [MemberController::class, 'store']);
+            Route::get('members/{id}', [MemberController::class, 'show']);
+            Route::put('members/{id}', [MemberController::class, 'update']);
+            Route::delete('members/{id}', [MemberController::class, 'destroy']);
 
             // Plans
-            Route::get('plans',[MembershipPlanController::class,'index']);
-            Route::post('plans',[MembershipPlanController::class,'store']);
-            Route::get('plans/{id}',[MembershipPlanController::class,'show']);
-            Route::put('plans/{id}',[MembershipPlanController::class,'update']);
-            Route::delete('plans/{id}',[MembershipPlanController::class,'destroy']);
+            Route::get('plans', [MembershipPlanController::class, 'index']);
+            Route::post('plans', [MembershipPlanController::class, 'store']);
+            Route::get('plans/{id}', [MembershipPlanController::class, 'show']);
+            Route::put('plans/{id}', [MembershipPlanController::class, 'update']);
+            Route::delete('plans/{id}', [MembershipPlanController::class, 'destroy']);
 
             // Classes
-            Route::get('classes',[AdminClassController::class,'index']);
-            Route::post('classes',[AdminClassController::class,'store']);
-            Route::get('classes/{id}',[AdminClassController::class,'show']);
+            Route::get('classes', [AdminClassController::class, 'index']);
+            Route::post('classes', [AdminClassController::class, 'store']);
+            Route::get('classes/{id}', [AdminClassController::class, 'show']);
 
             // Schedules
-            Route::post('schedules',[AdminScheduleController::class,'store']);
-            Route::put('schedules/{id}',[AdminScheduleController::class,'update']);
-            Route::delete('schedules/{id}',[AdminScheduleController::class,'destroy']);
+            Route::post('schedules', [AdminScheduleController::class, 'store']);
+            Route::put('schedules/{id}', [AdminScheduleController::class, 'update']);
+            Route::delete('schedules/{id}', [AdminScheduleController::class, 'destroy']);
 
             // Trainers
-            Route::get('trainers',[TrainerController::class,'index']);
-            Route::post('trainers',[TrainerController::class,'store']);
+            Route::get('trainers', [TrainerController::class, 'index']);
+            Route::post('trainers', [TrainerController::class, 'store']);
 
             // Trainees
-            Route::get('trainees',[TraineeController::class,'index']);
-            Route::post('trainees',[TraineeController::class,'store']);
-            Route::put('trainees/{id}/assign',[TraineeController::class,'assign']);
+            Route::get('trainees', [TraineeController::class, 'index']);
+            Route::post('trainees', [TraineeController::class, 'store']);
+            Route::put('trainees/{id}/assign', [TraineeController::class, 'assign']);
 
             // Dashboard
-            Route::get('dashboard',[DashboardController::class,'index']);
+            Route::get('dashboard', [DashboardController::class, 'index']);
 
             // Reports
-            Route::get('reports/revenue',[ReportController::class,'revenue']);
-            Route::get('reports/attendance',[ReportController::class,'attendance']);
+            Route::get('reports/revenue', [ReportController::class, 'revenue']);
+            Route::get('reports/attendance', [ReportController::class, 'attendance']);
 
         });
 
@@ -141,23 +141,23 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::prefix('member')->group(function(){
+        Route::prefix('member')->middleware('role:member')->group(function () {
 
-            Route::get('membership',[MembershipController::class,'show']);
+            Route::get('membership', [MembershipController::class, 'show']);
 
-            Route::post('membership/renew',[MembershipController::class,'renew']);
+            Route::post('membership/renew', [MembershipController::class, 'renew']);
 
-            Route::post('membership/freeze',[MembershipController::class,'freeze']);
+            Route::post('membership/freeze', [MembershipController::class, 'freeze']);
 
-            Route::get('bookings',[BookingController::class,'index']);
+            Route::get('bookings', [BookingController::class, 'index']);
 
-            Route::post('bookings',[BookingController::class,'store']);
+            Route::post('bookings', [BookingController::class, 'store']);
 
-            Route::delete('bookings/{id}',[BookingController::class,'destroy']);
+            Route::delete('bookings/{id}', [BookingController::class, 'destroy']);
 
-            Route::get('attendance',[AttendanceController::class,'index']);
+            Route::get('attendance', [AttendanceController::class, 'index']);
 
-            Route::post('attendance/checkin',[AttendanceController::class,'checkin']);
+            Route::post('attendance/checkin', [AttendanceController::class, 'checkin']);
 
         });
 
@@ -167,19 +167,19 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::prefix('trainee')->group(function(){
+        Route::prefix('trainee')->middleware('role:trainee')->group(function () {
 
-            Route::get('programs',[WorkoutController::class,'index']);
+            Route::get('programs', [WorkoutController::class, 'index']);
 
-            Route::get('programs/{id}',[WorkoutController::class,'show']);
+            Route::get('programs/{id}', [WorkoutController::class, 'show']);
 
-            Route::post('logs',[WorkoutController::class,'log']);
+            Route::post('logs', [WorkoutController::class, 'log']);
 
-            Route::get('progress',[ProgressController::class,'index']);
+            Route::get('progress', [ProgressController::class, 'index']);
 
-            Route::get('messages',[MessageController::class,'index']);
+            Route::get('messages', [MessageController::class, 'index']);
 
-            Route::post('messages',[MessageController::class,'store']);
+            Route::post('messages', [MessageController::class, 'store']);
 
         });
 
@@ -189,9 +189,9 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::post('/payments/initiate',[PaymentController::class,'initiate']);
+        Route::post('/payments/initiate', [PaymentController::class, 'initiate']);
 
-        Route::get('/payments/history',[PaymentController::class,'history']);
+        Route::get('/payments/history', [PaymentController::class, 'history']);
 
         /*
         |--------------------------------------------------------------------------
@@ -199,9 +199,9 @@ Route::prefix('v1')->group(function () {
         |--------------------------------------------------------------------------
         */
 
-        Route::get('/notifications',[NotificationController::class,'index']);
+        Route::get('/notifications', [NotificationController::class, 'index']);
 
-        Route::post('/notifications/read',[NotificationController::class,'read']);
+        Route::post('/notifications/read', [NotificationController::class, 'read']);
 
     });
 
@@ -211,8 +211,8 @@ Route::prefix('v1')->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/classes',[PublicClassController::class,'index']);
+    Route::get('/classes', [PublicClassController::class, 'index']);
 
-    Route::get('/schedules',[PublicScheduleController::class,'index']);
+    Route::get('/schedules', [PublicScheduleController::class, 'index']);
 
 });

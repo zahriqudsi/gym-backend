@@ -12,6 +12,9 @@ class Trainee extends Model
     protected $fillable = [
         'user_id',
         'trainer_id',
+        'date_of_birth',
+        'weight_kg',
+        'height_cm',
         'fitness_goal',
         'start_date'
     ];

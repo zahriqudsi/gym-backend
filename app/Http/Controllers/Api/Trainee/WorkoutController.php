@@ -15,7 +15,7 @@ class WorkoutController extends Controller
 
         $trainee = $request->user()->trainee;
 
-        return WorkoutProgram::where('trainee_id',$trainee->id)->get();
+        return WorkoutProgram::where('trainee_id', $trainee->id)->get();
 
     }
 
@@ -26,8 +26,30 @@ class WorkoutController extends Controller
 
     public function log(Request $request)
     {
+        $request->validate([
+            'exercise_id' => 'required|exists:exercises,id',
+            'program_id' => 'required|exists:workout_programs,id',
+            'sets_completed' => 'nullable|integer',
+            'reps_completed' => 'nullable|integer',
+            'weight_used_kg' => 'nullable|numeric',
+            'notes' => 'nullable|string'
+        ]);
 
-        return WorkoutLog::create($request->all());
+        $log = WorkoutLog::create([
+            'trainee_id' => $request->user()->trainee->id,
+            'exercise_id' => $request->exercise_id,
+            'program_id' => $request->program_id,
+            'logged_at' => now(),
+            'sets_completed' => $request->sets_completed,
+            'reps_completed' => $request->reps_completed,
+            'weight_used_kg' => $request->weight_used_kg,
+            'notes' => $request->notes
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $log
+        ], 201);
 
     }
 

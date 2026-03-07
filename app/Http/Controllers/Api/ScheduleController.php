@@ -10,9 +10,12 @@ class ScheduleController extends Controller
 
     public function index()
     {
+        $schedules = ClassSchedule::with(['gymClass', 'trainer.user'])->get();
 
-        return ClassSchedule::with('gymClass','trainer')->get();
-
+        return response()->json([
+            'status' => 'success',
+            'data' => $schedules
+        ]);
     }
 
 }

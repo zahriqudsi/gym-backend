@@ -14,8 +14,8 @@ class MembershipController extends Controller
 
         $member = $request->user()->member;
 
-        return UserMembership::where('member_id',$member->id)
-            ->where('status','active')
+        return UserMembership::where('member_id', $member->id)
+            ->where('status', 'active')
             ->first();
     }
 
@@ -28,20 +28,24 @@ class MembershipController extends Controller
 
     public function renew(Request $request)
     {
+        $request->validate([
+            'plan_id' => 'required|exists:membership_plans,id'
+        ]);
 
         $member = $request->user()->member;
+        $plan = \App\Models\MembershipPlan::findOrFail($request->plan_id);
 
         $membership = UserMembership::create([
-            'member_id'=>$member->id,
-            'plan_id'=>$request->plan_id,
-            'start_date'=>now(),
-            'end_date'=>now()->addDays(30),
-            'status'=>'active'
+            'member_id' => $member->id,
+            'plan_id' => $plan->id,
+            'start_date' => now(),
+            'end_date' => now()->addDays($plan->duration_days),
+            'status' => 'active'
         ]);
 
         return response()->json([
-            'status'=>'success',
-            'data'=>$membership
+            'status' => 'success',
+            'data' => $membership
         ]);
     }
 
@@ -54,27 +58,27 @@ class MembershipController extends Controller
 
     public function freeze(Request $request)
     {
-
         $member = $request->user()->member;
 
-        $membership = UserMembership::where('member_id',$member->id)
-            ->where('status','active')
+        $membership = UserMembership::where('member_id', $member->id)
+            ->where('status', 'active')
             ->first();
 
-        if(!$membership)
-        {
+        if (!$membership) {
             return response()->json([
-                'message'=>'No active membership'
-            ],400);
+                'status' => 'error',
+                'message' => 'No active membership'
+            ], 400);
         }
 
-        $membership->status = 'frozen';
-
-        $membership->save();
+        $membership->update([
+            'status' => 'frozen',
+            'frozen_at' => now()
+        ]);
 
         return response()->json([
-            'status'=>'success',
-            'data'=>$membership
+            'status' => 'success',
+            'data' => $membership
         ]);
     }
 

@@ -16,6 +16,7 @@ class Member extends Model
         'address',
         'emergency_contact',
         'emergency_phone',
+        'medical_notes',
         'joined_date'
     ];
 

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -18,9 +17,10 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone')->nullable();
-            $table->enum('role',['admin','member','trainee'])->default('member');
+            $table->enum('role', ['admin', 'member', 'trainee', 'trainer'])->default('member');
             $table->string('avatar')->nullable();
-            $table->enum('status',['active','suspended','frozen'])->default('active');
+            $table->text('fcm_token')->nullable();
+            $table->enum('status', ['active', 'suspended', 'frozen'])->default('active');
             $table->rememberToken();
             $table->timestamps();
 

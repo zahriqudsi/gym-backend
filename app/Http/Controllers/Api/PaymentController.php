@@ -11,22 +11,38 @@ class PaymentController extends Controller
 
     public function initiate(Request $request)
     {
-
-        $payment = Payment::create([
-            'user_id'=>$request->user()->id,
-            'amount'=>$request->amount,
-            'payment_method'=>'stripe',
-            'status'=>'pending'
+        $request->validate([
+            'amount' => 'required|numeric|min:0.01',
+            'currency' => 'sometimes|string|size:3',
+            'description' => 'nullable|string'
         ]);
 
-        return $payment;
+        $payment = Payment::create([
+            'user_id' => $request->user()->id,
+            'amount' => $request->amount,
+            'currency' => $request->currency ?? 'USD',
+            'payment_method' => 'stripe', // Default for initiation
+            'status' => 'pending',
+            'description' => $request->description
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $payment
+        ], 201);
 
     }
 
     public function history(Request $request)
     {
+        $payments = Payment::where('user_id', $request->user()->id)
+            ->orderBy('created_at', 'desc')
+            ->get();
 
-        return Payment::where('user_id',$request->user()->id)->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => $payments
+        ]);
 
     }
 

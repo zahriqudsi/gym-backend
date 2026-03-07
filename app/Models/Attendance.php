@@ -12,7 +12,9 @@ class Attendance extends Model
     protected $fillable = [
         'member_id',
         'booking_id',
-        'check_in_at'
+        'check_in_at',
+        'check_out_at',
+        'method'
     ];
 
     public function member()

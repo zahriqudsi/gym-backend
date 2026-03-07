@@ -13,20 +13,31 @@ class AttendanceController extends Controller
     {
 
         $member = $request->user()->member;
+        $attendances = Attendance::where('member_id', $member->id)->get();
 
-        return Attendance::where('member_id',$member->id)->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => $attendances
+        ]);
 
     }
 
     public function checkin(Request $request)
     {
-
-        $attendance = Attendance::create([
-            'member_id'=>$request->user()->member->id,
-            'check_in_at'=>now()
+        $request->validate([
+            'booking_id' => 'nullable|exists:bookings,id'
         ]);
 
-        return $attendance;
+        $attendance = Attendance::create([
+            'member_id' => $request->user()->member->id,
+            'booking_id' => $request->booking_id,
+            'check_in_at' => now()
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $attendance
+        ], 201);
 
     }
 

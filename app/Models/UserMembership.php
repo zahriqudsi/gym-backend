@@ -12,9 +12,12 @@ class UserMembership extends Model
     protected $fillable = [
         'member_id',
         'plan_id',
+        'payment_id',
         'start_date',
         'end_date',
-        'status'
+        'status',
+        'frozen_at',
+        'frozen_days'
     ];
 
     public function member()

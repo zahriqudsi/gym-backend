@@ -12,8 +12,12 @@ class Payment extends Model
     protected $fillable = [
         'user_id',
         'amount',
+        'currency',
         'payment_method',
-        'status'
+        'transaction_id',
+        'status',
+        'paid_at',
+        'description'
     ];
 
     public function user()

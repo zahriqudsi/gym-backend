@@ -12,25 +12,31 @@ class ProfileController extends Controller
     {
 
         return response()->json([
-            'status'=>'success',
-            'data'=>$request->user()
+            'status' => 'success',
+            'data' => $request->user()
         ]);
     }
 
 
     public function update(Request $request)
     {
-
         $user = $request->user();
+
+        $request->validate([
+            'name' => 'sometimes|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'fcm_token' => 'nullable|string'
+        ]);
 
         $user->update($request->only([
             'name',
-            'phone'
+            'phone',
+            'fcm_token'
         ]));
 
         return response()->json([
-            'status'=>'success',
-            'data'=>$user
+            'status' => 'success',
+            'data' => $user
         ]);
     }
 
@@ -45,10 +51,10 @@ class ProfileController extends Controller
     {
 
         $request->validate([
-            'avatar'=>'required|image'
+            'avatar' => 'required|image'
         ]);
 
-        $path = $request->file('avatar')->store('avatars','public');
+        $path = $request->file('avatar')->store('avatars', 'public');
 
         $user = $request->user();
 
@@ -57,8 +63,8 @@ class ProfileController extends Controller
         $user->save();
 
         return response()->json([
-            'status'=>'success',
-            'avatar'=>$path
+            'status' => 'success',
+            'avatar' => $path
         ]);
     }
 

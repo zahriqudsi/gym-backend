@@ -11,10 +11,17 @@ class ProgressController extends Controller
 
     public function index(Request $request)
     {
-
         $trainee = $request->user()->trainee;
 
-        return WorkoutLog::where('trainee_id',$trainee->id)->get();
+        $logs = WorkoutLog::where('trainee_id', $trainee->id)
+            ->with('exercise')
+            ->orderBy('logged_at', 'desc')
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $logs
+        ]);
 
     }
 

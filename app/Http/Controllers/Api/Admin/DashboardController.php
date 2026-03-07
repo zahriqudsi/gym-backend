@@ -14,19 +14,18 @@ class DashboardController extends Controller
 
     public function index()
     {
-
         return response()->json([
-
-            'active_members'=>User::where('role','member')->count(),
-
-            'total_revenue'=>Payment::sum('amount'),
-
-            'total_bookings'=>Booking::count(),
-
-            'plans'=>MembershipPlan::count()
-
+            'status' => 'success',
+            'data' => [
+                'active_members' => User::where('role', 'member')->where('status', 'active')->count(),
+                'total_trainers' => User::where('role', 'trainer')->count(),
+                'total_trainees' => User::where('role', 'trainee')->count(),
+                'total_revenue' => Payment::where('status', 'succeeded')->sum('amount'),
+                'pending_payments' => Payment::where('status', 'pending')->count(),
+                'total_bookings' => Booking::count(),
+                'active_plans' => MembershipPlan::where('is_active', true)->count()
+            ]
         ]);
-
     }
 
 }

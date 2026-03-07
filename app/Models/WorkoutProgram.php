@@ -13,7 +13,10 @@ class WorkoutProgram extends Model
         'trainer_id',
         'trainee_id',
         'name',
-        'description'
+        'description',
+        'weeks_duration',
+        'start_date',
+        'is_active'
     ];
 
     public function trainer()

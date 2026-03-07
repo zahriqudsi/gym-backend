@@ -14,24 +14,34 @@ class BookingController extends Controller
     {
 
         $member = $request->user()->member;
+        $bookings = Booking::where('member_id', $member->id)->with('schedule.gymClass')->get();
 
-        return Booking::where('member_id',$member->id)->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => $bookings
+        ]);
 
     }
 
     public function store(Request $request)
     {
+        $request->validate([
+            'schedule_id' => 'required|exists:class_schedules,id'
+        ]);
 
         $member = $request->user()->member;
 
         $booking = Booking::create([
-            'member_id'=>$member->id,
-            'schedule_id'=>$request->schedule_id,
-            'qr_code'=>Str::random(20),
-            'booked_at'=>now()
+            'member_id' => $member->id,
+            'schedule_id' => $request->schedule_id,
+            'qr_code' => Str::random(20),
+            'booked_at' => now()
         ]);
 
-        return $booking;
+        return response()->json([
+            'status' => 'success',
+            'data' => $booking
+        ], 201);
 
     }
 
@@ -40,7 +50,7 @@ class BookingController extends Controller
 
         Booking::destroy($id);
 
-        return response()->json(['message'=>'Booking cancelled']);
+        return response()->json(['message' => 'Booking cancelled']);
 
     }
 

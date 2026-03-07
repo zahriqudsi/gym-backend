@@ -25,7 +25,8 @@ class User extends Authenticatable
         'phone',
         'role',
         'avatar',
-        'status'
+        'status',
+        'fcm_token'
     ];
 
     /**

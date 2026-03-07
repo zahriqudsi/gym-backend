@@ -8,22 +8,22 @@ use App\Http\Controllers\Controller;
 class NotificationController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-
-        return [
-            'notifications'=>[]
-        ];
-
+        return response()->json([
+            'status' => 'success',
+            'data' => $request->user()->notifications()->paginate(20)
+        ]);
     }
 
     public function read(Request $request)
     {
+        $request->user()->unreadNotifications->markAsRead();
 
-        return [
-            'message'=>'Notifications marked read'
-        ];
-
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Notifications marked read'
+        ]);
     }
 
 }

@@ -12,7 +12,10 @@ class GymClass extends Model
     protected $fillable = [
         'name',
         'description',
-        'duration_minutes'
+        'duration_minutes',
+        'difficulty_level',
+        'image',
+        'is_active'
     ];
 
     public function schedules()
