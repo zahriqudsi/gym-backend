@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\Api\Auth;
 
 use App\Models\User;
 use App\Models\Member;
@@ -103,9 +103,17 @@ class AuthController extends Controller
             $request->only('email')
         );
 
+        if ($status === Password::RESET_LINK_SENT) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Password reset link sent to your email'
+            ]);
+        }
+
         return response()->json([
-            'status' => $status
-        ]);
+            'status' => 'error',
+            'message' => __($status)
+        ], 400);
     }
 
 
@@ -132,9 +140,17 @@ class AuthController extends Controller
             }
         );
 
+        if ($status === Password::PASSWORD_RESET) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Password has been reset successfully'
+            ]);
+        }
+
         return response()->json([
-            'status' => $status
-        ]);
+            'status' => 'error',
+            'message' => __($status)
+        ], 400);
     }
 
 }

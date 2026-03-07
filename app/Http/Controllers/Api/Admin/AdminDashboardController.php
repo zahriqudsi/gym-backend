@@ -9,7 +9,7 @@ use App\Models\MembershipPlan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class DashboardController extends Controller
+class AdminDashboardController extends Controller
 {
 
     public function index()
