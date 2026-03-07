@@ -32,6 +32,7 @@ class ClassController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Class created successfully',
             'data' => $class
         ], 201);
     }
@@ -61,6 +62,7 @@ class ClassController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Class updated successfully',
             'data' => $class
         ]);
     }

@@ -13,7 +13,10 @@ class TraineeController extends Controller
 
     public function index()
     {
-        return Trainee::with('user', 'trainer')->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => Trainee::with('user', 'trainer')->get()
+        ]);
     }
 
     public function store(Request $request)
@@ -50,13 +53,19 @@ class TraineeController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Trainee created successfully',
             'data' => $trainee->load('user', 'trainer.user')
         ], 201);
     }
 
     public function show($id)
     {
-        return Trainee::with('trainer', 'user')->findOrFail($id);
+        $trainee = Trainee::with('trainer', 'user')->findOrFail($id);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $trainee
+        ]);
     }
 
     public function update(Request $request, $id)
@@ -90,6 +99,7 @@ class TraineeController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Trainee updated successfully',
             'data' => $trainee->fresh('user', 'trainer.user')
         ]);
     }
@@ -118,6 +128,7 @@ class TraineeController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Trainer assigned successfully',
             'data' => $trainee->load('trainer.user')
         ]);
     }

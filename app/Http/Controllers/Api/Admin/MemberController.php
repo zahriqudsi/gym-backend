@@ -58,6 +58,7 @@ class MemberController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Member created successfully',
             'data' => $member->load('user')
         ], 201);
     }
@@ -109,6 +110,7 @@ class MemberController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Member updated successfully',
             'data' => $member->fresh('user')
         ]);
 

@@ -28,6 +28,7 @@ class PaymentController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Payment initiated successfully',
             'data' => $payment
         ], 201);
 

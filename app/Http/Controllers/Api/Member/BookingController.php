@@ -14,6 +14,14 @@ class BookingController extends Controller
     {
 
         $member = $request->user()->member;
+
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found.'
+            ], 404);
+        }
+
         $bookings = Booking::where('member_id', $member->id)->with('schedule.gymClass')->get();
 
         return response()->json([
@@ -31,6 +39,13 @@ class BookingController extends Controller
 
         $member = $request->user()->member;
 
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found.'
+            ], 404);
+        }
+
         $booking = Booking::create([
             'member_id' => $member->id,
             'schedule_id' => $request->schedule_id,
@@ -40,6 +55,7 @@ class BookingController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Booking created successfully',
             'data' => $booking
         ], 201);
 
@@ -50,7 +66,10 @@ class BookingController extends Controller
 
         Booking::destroy($id);
 
-        return response()->json(['message' => 'Booking cancelled']);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Booking cancelled successfully'
+        ]);
 
     }
 

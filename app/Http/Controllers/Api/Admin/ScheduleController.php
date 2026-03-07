@@ -32,6 +32,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Schedule created successfully',
             'data' => $schedule
         ], 201);
     }
@@ -62,6 +63,7 @@ class ScheduleController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Schedule updated successfully',
             'data' => $schedule->fresh(['gymClass', 'trainer.user'])
         ]);
     }

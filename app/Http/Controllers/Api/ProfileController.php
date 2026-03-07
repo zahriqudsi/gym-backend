@@ -36,6 +36,7 @@ class ProfileController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Profile updated successfully',
             'data' => $user
         ]);
     }
@@ -64,7 +65,10 @@ class ProfileController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'avatar' => $path
+            'message' => 'Avatar uploaded successfully',
+            'data' => [
+                'avatar' => $path
+            ]
         ]);
     }
 

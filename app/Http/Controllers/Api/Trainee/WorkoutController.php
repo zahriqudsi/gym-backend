@@ -15,13 +15,26 @@ class WorkoutController extends Controller
 
         $trainee = $request->user()->trainee;
 
-        return WorkoutProgram::where('trainee_id', $trainee->id)->get();
+        if (!$trainee) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Trainee profile not found.'
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => WorkoutProgram::where('trainee_id', $trainee->id)->get()
+        ]);
 
     }
 
     public function show($id)
     {
-        return WorkoutProgram::findOrFail($id);
+        return response()->json([
+            'status' => 'success',
+            'data' => WorkoutProgram::findOrFail($id)
+        ]);
     }
 
     public function log(Request $request)
@@ -48,6 +61,7 @@ class WorkoutController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Workout log created successfully',
             'data' => $log
         ], 201);
 

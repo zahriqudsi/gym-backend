@@ -13,7 +13,10 @@ class TrainerController extends Controller
 
     public function index()
     {
-        return Trainer::with('user')->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => Trainer::with('user')->get()
+        ]);
     }
 
     public function store(Request $request)
@@ -46,13 +49,19 @@ class TrainerController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Trainer created successfully',
             'data' => $trainer->load('user')
         ], 201);
     }
 
     public function show($id)
     {
-        return Trainer::with('user')->findOrFail($id);
+        $trainer = Trainer::with('user')->findOrFail($id);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $trainer
+        ]);
     }
 
     public function update(Request $request, $id)
@@ -82,6 +91,7 @@ class TrainerController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Trainer updated successfully',
             'data' => $trainer->fresh('user')
         ]);
     }
@@ -90,7 +100,10 @@ class TrainerController extends Controller
     {
         Trainer::destroy($id);
 
-        return response()->json(['message' => 'Trainer deleted']);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Trainer deleted'
+        ]);
     }
 
 }

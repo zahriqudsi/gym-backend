@@ -13,6 +13,14 @@ class AttendanceController extends Controller
     {
 
         $member = $request->user()->member;
+
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found.'
+            ], 404);
+        }
+
         $attendances = Attendance::where('member_id', $member->id)->get();
 
         return response()->json([
@@ -36,6 +44,7 @@ class AttendanceController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Checked in successfully',
             'data' => $attendance
         ], 201);
 

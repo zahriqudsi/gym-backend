@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\User;
+use App\Models\Member;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -30,13 +31,20 @@ class AuthController extends Controller
             'role' => 'member'
         ]);
 
+        // Create the member record
+        Member::create([
+            'user_id' => $user->id,
+            'joined_date' => now()
+        ]);
+
         $token = $user->createToken('gym_api')->plainTextToken;
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Registration successful',
             'data' => [
                 'token' => $token,
-                'user' => $user
+                'user' => $user->load('member')
             ]
         ]);
     }

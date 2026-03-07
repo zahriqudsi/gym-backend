@@ -11,12 +11,23 @@ class MembershipController extends Controller
 
     public function show(Request $request)
     {
-
         $member = $request->user()->member;
 
-        return UserMembership::where('member_id', $member->id)
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found.'
+            ], 404);
+        }
+
+        $membership = UserMembership::where('member_id', $member->id)
             ->where('status', 'active')
             ->first();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $membership
+        ]);
     }
 
 
@@ -33,6 +44,14 @@ class MembershipController extends Controller
         ]);
 
         $member = $request->user()->member;
+
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found. If you registered recently, please contact support.'
+            ], 404);
+        }
+
         $plan = \App\Models\MembershipPlan::findOrFail($request->plan_id);
 
         $membership = UserMembership::create([
@@ -45,6 +64,7 @@ class MembershipController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Membership renewed successfully',
             'data' => $membership
         ]);
     }
@@ -59,6 +79,13 @@ class MembershipController extends Controller
     public function freeze(Request $request)
     {
         $member = $request->user()->member;
+
+        if (!$member) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Member profile not found.'
+            ], 404);
+        }
 
         $membership = UserMembership::where('member_id', $member->id)
             ->where('status', 'active')
@@ -78,6 +105,7 @@ class MembershipController extends Controller
 
         return response()->json([
             'status' => 'success',
+            'message' => 'Membership frozen successfully',
             'data' => $membership
         ]);
     }
